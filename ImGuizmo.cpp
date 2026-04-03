@@ -39,6 +39,7 @@
 #define _freea(x)
 #endif
 
+#define ENABLE_HATCHED_AXIS     (false)
 // includes patches for multiview from
 // https://github.com/CedricGuillemet/ImGuizmo/issues/15
 
@@ -1364,6 +1365,7 @@ namespace IMGUIZMO_NAMESPACE
       }
    }
 
+#if ENABLE_HATCHED_AXIS
    static void DrawHatchedAxis(const vec_t& axis)
    {
       if (gContext.mStyle.HatchedAxisLineThickness <= 0.0f)
@@ -1378,6 +1380,7 @@ namespace IMGUIZMO_NAMESPACE
          gContext.mDrawList->AddLine(baseSSpace2, worldDirSSpace2, GetColorU32(HATCHED_AXIS_LINES), gContext.mStyle.HatchedAxisLineThickness);
       }
    }
+#endif  // ENABLE_HATCHED_AXIS
 
    static void DrawScaleGizmo(OPERATION op, int type)
    {
@@ -1435,10 +1438,12 @@ namespace IMGUIZMO_NAMESPACE
                }
                drawList->AddCircleFilled(worldDirSSpace, gContext.mStyle.ScaleLineCircleSize, colors[i + 1]);
 
+#if ENABLE_HATCHED_AXIS
                if (gContext.mAxisFactor[i] < 0.f)
                {
                   DrawHatchedAxis(dirAxis * scaleDisplay[i]);
                }
+#endif  // ENABLE_HATCHED_AXIS
             }
          }
       }
@@ -1600,10 +1605,12 @@ namespace IMGUIZMO_NAMESPACE
                drawList->AddTriangleFilled(worldDirSSpace - dir, a + ortogonalDir, a - ortogonalDir, colors[i + 1]);
                // Arrow head end
 
+#if ENABLE_HATCHED_AXIS
                if (gContext.mAxisFactor[i] < 0.f)
                {
                   DrawHatchedAxis(dirAxis);
                }
+#endif  // ENABLE_HATCHED_AXIS
             }
          }
          // draw plane
